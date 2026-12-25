@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore original SnapMat video, image and refinement studies alongside classical matting results.">
+<title>Closed-form vs SnapMat | Video, Image and Detail</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/reference/style.css">
+<link rel="stylesheet" href="assets/reference/minimal.css">
+<link rel="stylesheet" href="assets/reference/image-examples.css">
+<link rel="stylesheet" href="assets/reference/site-theme.css">
+<link rel="stylesheet" href="assets/reference/skin-rail.css">
+<link rel="stylesheet" href="assets/reference/gate-inspector.css">
+<link rel="stylesheet" href="assets/detail-viewer.css">
+<link rel="stylesheet" href="assets/reference/video-compare.css">
+<link rel="stylesheet" href="assets/reference/section-index.css">
+<link rel="stylesheet" href="assets/viewer.css">
+<script defer src="assets/reference/vendor/lucide.min.js"></script>
+<script defer src="assets/reference/skin-rail.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/site-media.js"></script>
+<script defer src="assets/gate-study/samples.js"></script>
+<script defer src="assets/viewer.js"></script>
+<script defer src="assets/detail-viewer.js"></script>
+<script defer src="assets/reference/section-index.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#video">Skip to video</a>
+<nav class="section-index" aria-label="Page sections">
+  <button type="button" class="index-toggle" aria-expanded="false" aria-controls="section-list" aria-label="Page sections" title="Page sections"><i data-lucide="list"></i></button>
+  <ol id="section-list">
+    <li><a href="#video" aria-current="location">Video</a></li>
+    <li><a href="#image">Image</a></li>
+    <li><a href="#refinement-gate">Detail</a></li>
+  </ol>
+</nav>
+<header class="publication-header" id="top">
+  <h1 id="project-title">
+    <img src="assets/closed-form-title.png" width="2172" height="724" alt="Closed-form">
+    <span class="title-vs">vs</span>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/snapmat-title.webp">
+      <img src="assets/reference/assets/SnapMat_animated_transparent.webp" width="1128" height="376" fetchpriority="high" alt="SnapMat">
+    </picture>
+  </h1>
+</header>
+<main>
+  <section class="section" id="video" aria-labelledby="video-title"><div class="wrap"><h2 id="video-title">VIDEO</h2>
+    <div id="vc-player">
+      <div class="vc-stage"><div class="vc-frame" id="vc-frame">
+        <video id="vc-input" muted playsinline preload="auto" aria-label="Closed-form green screen"></video>
+        <video id="vc-output" muted playsinline preload="auto" aria-label="SnapMat green screen"></video>
+        <span class="vc-tag vc-left" id="v-label-left">Closed-form</span><span class="vc-tag vc-right" id="v-label-right">SnapMat green screen</span>
+      </div><span role="status" id="vc-status" hidden></span></div>
+      <div class="vc-controls">
+        <div class="vc-modes" role="group" aria-label="SnapMat output"><button type="button" data-output="green" aria-pressed="true">Green screen</button><button type="button" data-output="alpha" aria-pressed="false">Alpha</button></div>
+        <div class="vc-transport">
+          <button id="vc-play" type="button" aria-label="Play" title="Play"><i data-lucide="play"></i><i data-lucide="pause"></i></button>
+          <button id="vc-prev" type="button" aria-label="Previous frame" title="Previous frame"><i data-lucide="step-back"></i></button>
+          <button id="vc-next" type="button" aria-label="Next frame" title="Next frame"><i data-lucide="step-forward"></i></button>
+          <input id="vc-time" aria-label="Video time" type="range" min="0" max="1" value="0" step="0.01"><span id="vc-clock">0.00 s</span>
+          <button id="vc-full" type="button" aria-label="Enter fullscreen" title="Enter fullscreen"><i data-lucide="maximize"></i></button>
+        </div>
+        <label class="quiet-control">Left <select id="v-left-mode" aria-label="Video left side"><option value="traditional" selected>Closed-form</option><option value="rgb">RGB</option></select></label>
+      </div>
+      <div class="video-meta"><strong id="v-name"></strong></div>
+      <div id="vc-clips" role="group" aria-label="Choose a video"></div>
+    </div></div>
+  </section>
+  <section class="section" id="image" aria-labelledby="image-title"><div class="wrap"><h2 id="image-title">IMAGE</h2>
+    <div class="compare-scroll"><div class="image-viewer" id="image-viewer"><div class="compare-stage" id="image-stage">
+      <div class="compare-photo" id="compare-photo" style="--image-ratio:1.5">
+        <img id="compare-rgb" draggable="false" alt="Closed-form green-screen result"><img id="compare-green" draggable="false" alt="SnapMat green-screen result">
+        <div class="split-control" id="image-split" role="slider" tabindex="0" aria-label="Image comparison split" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="split-rule"><span class="split-grip"><i data-lucide="arrow-left-right"></i></span></span></div>
+        <div class="lens-surface" id="lens-surface" hidden tabindex="0" role="group" aria-label="Magnified original green-screen result. Move with the pointer or arrow keys. Escape closes the lens."><canvas id="image-lens" aria-hidden="true"></canvas></div>
+        <span class="compare-label rgb-label" id="i-label-left">Closed-form</span><span class="compare-label mat-label">SnapMat</span>
+      </div>
+      <div class="compare-tools"><button type="button" id="lens-toggle" aria-label="Magnify original green-screen detail" title="Magnify original green-screen detail" aria-controls="lens-surface" aria-pressed="false"><i data-lucide="zoom-in"></i><i data-lucide="zoom-out"></i></button></div>
+    </div></div></div>
+    <div class="image-controls">
+      <label class="quiet-control">Left <select id="i-left-mode" aria-label="Image left side"><option value="traditional" selected>Closed-form</option><option value="rgb">RGB</option></select></label>
+    </div>
+    <div class="image-picker" role="group" aria-label="Choose an image"></div><p id="image-feedback" role="status"></p>
+  </div></section>
+<section class="section" id="refinement-gate" lang="en" aria-labelledby="gate-heading"><div class="wrap gate-study">
+  <h2 id="gate-heading">DETAIL</h2>
+  <div class="gs-intro">
+    <div id="gs-methods" role="group" aria-label="Detail method">
+      <button type="button" data-method="snapmat" aria-pressed="true">SnapMat</button>
+      <button type="button" data-method="traditional" aria-pressed="false">Closed-form</button>
+    </div>
+    <div id="gs-samples" role="group" aria-label="Select a portrait"></div></div>
+  <div class="gs-layout">
+    <div class="gs-overview"><div class="gs-bar"><strong>Input RGB</strong><label data-snapmat-only><input id="gs-overlay" type="checkbox" checked> Gate overlay</label></div>
+      <div class="gs-stage"><div id="gs-photo" tabindex="0" role="group" aria-label="Inspection point. Click, drag, or use arrow keys.">
+        <img id="gs-rgb" alt="" draggable="false"><img id="gs-mask" alt="" draggable="false"><span id="gs-roi"></span><span id="gs-point"></span>
+      </div></div>
+    </div>
+    <div class="gs-details"><div class="gs-bar"><strong>Matched detail crops</strong><label>Zoom <select id="gs-zoom"><option value="3.2">3.2&times;</option><option value="6.4">6.4&times;</option><option value="12.8">12.8&times;</option></select></label></div>
+      <div class="gs-tiles">
+        <div><canvas data-layer="overlay" aria-label="RGB detail with optional gate overlay"></canvas><span id="gs-crop-label">Gate overlay</span></div>
+        <div><canvas data-layer="coarse" aria-label="Coarse alpha detail"></canvas><span>Coarse alpha</span></div>
+        <div><canvas data-layer="delta" aria-label="Signed alpha correction"></canvas><span>Signed correction</span></div>
+        <div><canvas data-layer="refined" aria-label="Refined alpha detail"></canvas><span>Refined alpha</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="gs-foot"><div><span data-snapmat-only><span class="gs-key"></span> <b id="gs-coverage"></b> of native pixels gated</span> <span id="gs-position"></span></div>
+    <div class="gs-scale" data-snapmat-only aria-label="Signed correction: refined minus coarse alpha, clipped at minus and plus 0.25"><span>&Delta; alpha</span> &le; &minus;0.25 <i></i> &ge; +0.25</div></div>
+  <p id="gs-status" role="status"></p>
+</div></section>
+</main>
+</body></html>

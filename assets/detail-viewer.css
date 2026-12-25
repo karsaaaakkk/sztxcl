@@ -1,0 +1,9 @@
+#gs-methods {display:inline-flex;align-items:center;border:1px solid #425258;border-radius:5px;overflow:hidden}
+#gs-methods button {min-height:36px;padding:6px 14px;border:0;border-radius:0;background:#10161a;color:#ebf4f5;font:600 13px/1.25 system-ui,sans-serif}
+#gs-methods button[aria-pressed=true] {color:#041616;background:var(--accent)}
+#gs-methods button:focus-visible {outline:2px solid #d4f8f6;outline-offset:-3px}
+#refinement-gate [hidden] {display:none!important}
+#refinement-gate.gs-pending .gs-tiles canvas {visibility:hidden}
+#refinement-gate[data-method=traditional] #gs-position {margin-left:0}
+@media(max-width:720px){#gs-methods button{min-height:40px}}
+
